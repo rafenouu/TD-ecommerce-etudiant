@@ -4,6 +4,7 @@ error_reporting(E_ALL);
 
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../app/models/categorie.php';
+require __DIR__ . '/../app/models/produit.php';
 
 try {
     Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -25,6 +26,21 @@ try {
         Flight::render('home', ['titre' => 'Accueil'], 'contenu');
         Flight::render('layout', ['titre' => 'Accueil']);
     });
+
+    Flight::route('/produits', function () {
+    $categories = getCategories();
+    $categorieSlug = Flight::request()->query->categorie;
+    $produits = getProduits(is_string($categorieSlug) ? $categorieSlug : null);
+
+    Flight::render('partials/header', ['categories' => $categories], 'header');
+    Flight::render('partials/footer', [], 'footer');
+    Flight::render('produits', [
+        'titre' => 'Produits',
+        'produits' => $produits,
+        'categorieActive' => $categorieSlug,
+    ], 'contenu');
+    Flight::render('layout', ['titre' => 'Produits']);
+});
 
     Flight::start();
 } catch (Throwable $e) {
