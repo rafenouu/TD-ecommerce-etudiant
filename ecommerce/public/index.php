@@ -1,13 +1,35 @@
 <?php
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
 
 require __DIR__ . '/../vendor/autoload.php';
-Flight::set('flight.views.path', __DIR__ . '/../app/views');
-Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], function
-($pdo) {
-$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-$pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-});
-Flight::route('/', function () {
-Flight::render('home', ['titre' => 'Accueil']);
-});
-Flight::start();
+require __DIR__ . '/../app/models/categorie.php';
+
+try {
+    Flight::set('flight.views.path', __DIR__ . '/../app/views');
+
+    Flight::register('db', 'PDO', [
+        'mysql:host=127.0.0.1;dbname=shop_db;charset=utf8mb4',
+        'root',
+        '' 
+    ], function ($pdo) {
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    });
+
+    Flight::route('/', function () {
+        $categories = getCategories();
+
+        Flight::render('partials/header', ['categories' => $categories], 'header');
+        Flight::render('partials/footer', [], 'footer');
+        Flight::render('home', ['titre' => 'Accueil'], 'contenu');
+        Flight::render('layout', ['titre' => 'Accueil']);
+    });
+
+    Flight::start();
+} catch (Throwable $e) {
+    echo '<pre>';
+    echo 'Erreur : ' . $e->getMessage() . "\n";
+    echo 'Fichier : ' . $e->getFile() . ' (ligne ' . $e->getLine() . ")\n";
+    echo '</pre>';
+}
