@@ -14,7 +14,7 @@
 | Date du TD | 15/12/2026 |
 | Dépôt Git (URL) | https://github.com/rafenouu/TD-ecommerce-etudiant.git |
 | Branche rendue | `main` |
-| Dernier commit rendu (hash) | add journal |
+| Dernier commit rendu (hash) | index mipoitra |
 | Lien vers le dépôt public ou accès donné à l'enseignant | |
 
 ### Membres du groupe
